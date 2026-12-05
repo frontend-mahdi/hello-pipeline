@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run validation script
+        run: bash scripts/check.sh
+
+      - name: Print repository and commit SHA
+        run: |
+          short_sha="${GITHUB_SHA:0:7}"
+          echo "Repository: ${GITHUB_REPOSITORY} | Short SHA: ${short_sha}"
